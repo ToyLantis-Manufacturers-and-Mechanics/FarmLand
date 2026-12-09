@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmland — 3D Farm Restoration Game for Mac &amp; iPad</title>
+  <meta name="description" content="Download Farmland for macOS (Monterey, Ventura &amp; Intel Macs) and iPadOS. Restore your 3D farmhouse, barn, verandas, gardens, and endless farm levels!" />
+  <meta property="og:title" content="Farmland — 3D Farm Restoration Game" />
+  <meta property="og:description" content="Restore your 3D farmhouse &amp; barn, grow crops, raise animals, cook in the eat-in kitchen, and host seasonal parties. Download the latest release for macOS." />
+  <meta property="og:image" content="https://toylantis-manufacturers-and-mechanics.github.io/FarmLand/background.png" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --gold-top: #ffe46b;
+      --gold-bot: #f59e0b;
+      --green-top: #52d14c;
+      --green-bot: #1f8a24;
+      --wood-dark: #3b210e;
+      --wood-border: #d99b43;
+      --cream: #fff9ea;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+       min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--cream);
+      background-color: #1c3b19;
+      overflow-x: hidden;
+    }
+
+    /* Full-bleed background.png with subtle bottom vignette for the download dock */
+    .hero-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-color: #2c6b29;
+      background-image:
+        linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.05) 0%,
+          rgba(0, 0, 0, 0.08) 55%,
+          rgba(12, 22, 10, 0.78) 100%
+        ),
+        url("./background.png"),
+        url("./FarmLand%20Shared/Assets.xcassets/background.imageset/background.png");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 20px 36px;
+    }
+
+    /* Top bar with GitHub repo link */
+    .top-nav {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(45, 25, 11, 0.85);
+      border: 2px solid var(--wood-border);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(65, 36, 16, 0.95);
+    }
+
+    /* Bottom Playrix-style Download Dock (sits cleanly in the lower grassy meadow of background.png) */
+    .download-card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(43, 24, 11, 0.88);
+      border: 3px solid var(--wood-border);
+      border-radius: 26px;
+      padding: 24px 28px;
+      text-align: center;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .tagline {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fde68a;
+      margin-bottom: 16px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+      line-height: 1.4;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Glossy Playrix Green Download Button */
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 32px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, var(--green-top) 0%, var(--green-bot) 100%);
+      border: 2.5px solid #e6ffda;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 6px 0 #125816,
+        0 12px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .download-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 0 #125816,
+        0 16px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .download-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 3px 0 #125816,
+        0 6px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: rgba(255, 249, 234, 0.12);
+      border: 1.5px solid rgba(255, 230, 150, 0.45);
+      color: var(--cream);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255, 249, 234, 0.22);
+    }
+
+    .meta-badges {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f3e5c8;
+    }
+
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    @media (max-width: 600px) {
+      .download-card {
+        padding: 18px 16px;
+      }
+      .download-btn {
+        width: 100%;
+        font-size: 17px;
+        padding: 14px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-backdrop" role="img" aria-label="Farmland 3D Farm Restoration Game Artwork"></div>
+
+  <div class="page-wrapper">
+    <!-- Top Bar -->
+    <header class="top-nav">
+      <a class="nav-pill" href="https://github.com/ToyLantis-Manufacturers-and-Mechanics/FarmLand" target="_blank" rel="noopener">
+        <span>⭐ GitHub Repository</span>
+      </a>
+      <a class="nav-pill" href="https://github.com/ToyLantis-Manufacturers-and-Mechanics/FarmLand/releases/latest" target="_blank" rel="noopener">
+        <span>📦 Release Notes</span>
+      </a>
+    </header>
+
+    <!-- Bottom Download Panel -->
+    <main class="download-card">
+      <p class="tagline">
+        Restore your 3D Barn &amp; Farmhouse, un-weed fields, grow harvest crops, feed animals, cook in your eat-in kitchen, and celebrate holidays!
+      </p>
+
+      <div class="cta-row">
+        <!-- Direct download link to the latest FarmLand.app.zip release asset -->
+        <a
+          id="download-latest-btn"
+          class="download-btn"
+          href="https://github.com/ToyLantis-Manufacturers-and-Mechanics/FarmLand/releases/latest/download/FarmLand.app.zip"
+        >
+          <span>⬇️ Download FarmLand.app.zip</span>
+        </a>
+
+        <a
+          class="secondary-btn"
+          href="https://github.com/ToyLantis-Manufacturers-and-Mechanics/FarmLand/releases/latest"
+          target="_blank"
+          rel="noopener"
+        >
+          <span id="version-label">View Latest Release</span>
+        </a>
+      </div>
+
+      <div class="meta-badges">
+        <span class="badge">🍎 macOS Monterey &amp; Ventura (Intel &amp; Apple Silicon)</span>
+        <span class="badge">💻 MBP 5,5 &amp; 11,5 Optimized</span>
+        <span class="badge">📱 iPad (5th Gen+)</span>
+        <span class="badge">💾 JSON Save Backup &amp; Restore</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Automatically displays the latest version tag (and exact asset URL if available) from GitHub Releases API
+    (async function fetchLatestReleaseInfo() {
+      try {
+        const res = await fetch("https://api.github.com/repos/ToyLantis-Manufacturers-and-Mechanics/FarmLand/releases/latest");
+        if (!res.ok) return;
+        const data = await res.json();
+
+        if (data.tag_name) {
+          const versionLabel = document.getElementById("version-label");
+          if (versionLabel) {
+            versionLabel.textContent = "Latest: " + data.tag_name;
+          }
+        }
+
+        if (Array.isArray(data.assets)) {
+          const zipAsset = data.assets.find(a => a.name === "FarmLand.app.zip") ||
+                           data.assets.find(a => a.name && a.name.toLowerCase().endsWith(".zip"));
+          if (zipAsset && zipAsset.browser_download_url) {
+            const btn = document.getElementById("download-latest-btn");
+            if (btn) btn.href = zipAsset.browser_download_url;
+          }
+        }
+      } catch (_) {
+        // Fallback href already points directly to /releases/latest/download/FarmLand.app.zip
+      }
+    })();
+  </script>
+</body>
+</html>
